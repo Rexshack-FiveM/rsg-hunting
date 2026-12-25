@@ -41,6 +41,7 @@
   "err_far": "Vous êtes trop loin.",
   "err_licence": "Il vous faut un permis de chasse.",
   "err_licence_max": "Votre permis ne peut pas être prolongé davantage.",
+  "err_stock": "Épuisé. L'usine d'armes doit en livrer d'autres.",
   "err_money": "Vous n'avez pas assez d'argent liquide.",
   "err_space": "Vous ne pouvez pas porter cela.",
   "err_nothing": "Vous n'avez rien à vendre.",

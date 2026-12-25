@@ -41,6 +41,7 @@
   "err_far": "Ești prea departe.",
   "err_licence": "Ai nevoie de un permis de vânătoare.",
   "err_licence_max": "Permisul nu mai poate fi prelungit acum.",
+  "err_stock": "Stoc epuizat. Fabrica de arme trebuie să aducă altele.",
   "err_money": "Nu ai destui bani cash.",
   "err_space": "Nu poți căra asta.",
   "err_nothing": "Nu ai nimic de vândut.",

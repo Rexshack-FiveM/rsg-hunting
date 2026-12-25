@@ -76,10 +76,10 @@ function drawPage() {
     h('div', {}, h('h2', { textContent: t('ui_licence') }), h('div', { className: has ? 'good' : 'warn', textContent: (has ? '✓ ' : '✕ ') + (has ? t('ui_licence_days', Math.ceil(d.licence / 86400)) : t('ui_licence_none')) })),
     button('licence', t(has ? 'ui_renew' : 'ui_get', d.days, money(d.licencePrice)), () => send('licence'), d.cash < d.licencePrice, !has)))
   const shop = h('section', {}, h('h2', { textContent: t('ui_shop') }), arr(d.shop).map((s, i) => {
-    const locked = s.licence && !has
+    const locked = s.licence && !has, out = s.stock === 0
     return h('div', { className: 'row' }, h('div', { className: 'nm' }, h('div', { textContent: t('item_' + s.item) + (s.count > 1 ? ' ×' + s.count : '') }),
-      locked ? h('div', { className: 'mut', textContent: t('ui_need') }) : null), h('b', { textContent: money(s.price) }),
-      button('buy' + i, t('ui_buy'), () => send('buy', { index: i + 1 }), locked || d.cash < s.price))
+      locked || out ? h('div', { className: 'mut', textContent: t(locked ? 'ui_need' : 'err_stock') }) : null), h('b', { textContent: money(s.price) }),
+      button('buy' + i, t('ui_buy'), () => send('buy', { index: i + 1 }), locked || out || d.cash < s.price))
   }))
   const sale = h('section', {}, h('h2', { textContent: t('ui_catch') }),
     list.length ? list.map(c => h('div', { className: 'row' }, h('div', { className: 'nm' }, h('div', { textContent: t('item_' + c.name) }),

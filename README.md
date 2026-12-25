@@ -32,6 +32,12 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `hunting`. Set `set rsg_webhook_hunting "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: licences (`Config.LogLicence`), purchases and sales (`Config.LogSales`) and poaching (`Config.LogPoaching`).
 
+## 1.1.0: weapons plant
+When rsg-weaponplant runs, the rifle comes from the weapons plant: it can be sold out, the plant gets the money, and the serial number is registered. While nobody owns the plant, or it brings nothing for a week, the state supplies a few a day. `Config.UsePlant = false` keeps the rifle always for sale.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## 1.1.1: fixes
+- The wind panel knows your licence as soon as a character is loaded. After changing character it could say "no licence" for up to five minutes.

@@ -59,6 +59,7 @@ local function load(src)
     if core:GetCitizenId(src) ~= cid then return end -- left or changed character meanwhile
     people[src] = { cid = cid, licence = tonumber(row and row.licence_until) or 0, animals = tonumber(row and row.animals) or 0,
         perfect = tonumber(row and row.perfect) or 0, earned = tonumber(row and row.earned) or 0 }
+    TriggerClientEvent('rsg-hunting:client:licence', src, math.max(0, people[src].licence - os.time()))
 end
 
 function Hunt.save(src)
@@ -89,9 +90,16 @@ local function pay(sum) return sum > 0 and math.max(1, math.floor(Economy.Price(
 local function licencePrice() return math.floor(Economy.Price('service', Config.Licence.price)) end
 local function shopPrice(s) return math.floor(Economy.Price('shop', s.price, s.item)) end
 
+-- How many the weapons plant has for the camp, or nil when it does not make this (or is not running).
+local function plantStock(item)
+    if not Config.UsePlant or GetResourceState('rsg-weaponplant') ~= 'started' then return end
+    local ok, n = pcall(function() return exports['rsg-weaponplant']:Stock('hunting', item) end)
+    return ok and n or nil
+end
+
 local function view(src)
     local p, shop = people[src], {}
-    for i, s in ipairs(Config.Shop) do shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s), licence = s.licence == true } end
+    for i, s in ipairs(Config.Shop) do shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s), licence = s.licence == true, stock = plantStock(s.item) } end
     local list, sum = catch(src)
     for _, c in ipairs(list) do c.worth = nil end
     return { ok = true, cash = core:GetMoney(src, 'cash') or 0, licence = math.max(0, p.licence - os.time()), licencePrice = licencePrice(), days = Config.Licence.days,
@@ -124,6 +132,13 @@ Hunt.guarded('buy', function(src, i)
     if s.licence and not Hunt.licensed(src) then return fail('err_licence') end
     local count, price = s.count or 1, shopPrice(s)
     if not inv:CanCarryItem(src, s.item, count) then return fail('err_space') end
+    if plantStock(s.item) then -- the weapons plant takes the money, hands it over and registers it
+        local ok, why = exports['rsg-weaponplant']:Sell('hunting', src, s.item, price, 'cash')
+        if not ok then return fail(why == 'stock' and 'err_stock' or why == 'space' and 'err_space' or 'err_money') end
+        Hunt.notify(src, 'bought', 'success', 'money', L('item_' .. s.item), price)
+        Hunt.log(Config.LogSales, 'purchase', src, 'Bought at the hunting camp', 'info', { { name = 'Item', value = s.item }, { name = 'Paid', value = '$' .. price } })
+        return view(src)
+    end
     if not core:RemoveMoney(src, 'cash', price, 'shop:hunting') then return fail('err_money') end
     if not inv:AddItem(src, s.item, count) then
         core:AddMoney(src, 'cash', price, 'refund:hunting')

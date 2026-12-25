@@ -11,6 +11,9 @@ Config.AreaBlip = { colour = 47, alpha = 60 }             -- the hunting ground,
 -- The licence. Days are real days. Renewing early adds to what is left.
 Config.Licence = { price = 500, days = 7, maxDays = 28 }
 
+-- The rifle comes from the weapons plant when rsg-weaponplant runs: it can be sold out, and the plant gets the money. false: always for sale.
+Config.UsePlant = true
+
 -- Sold by the hunter. licence = true: only with a valid licence.
 Config.Shop = {
     { item = 'weapon_huntingrifle', price = 2500, licence = true },

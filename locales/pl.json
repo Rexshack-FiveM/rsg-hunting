@@ -41,6 +41,7 @@
   "err_far": "Jesteś za daleko.",
   "err_licence": "Potrzebujesz do tego licencji łowieckiej.",
   "err_licence_max": "Nie można teraz dłużej przedłużyć licencji.",
+  "err_stock": "Wyprzedane. Fabryka broni musi dostarczyć nowe.",
   "err_money": "Nie masz dość gotówki.",
   "err_space": "Nie możesz tego unieść.",
   "err_nothing": "Nie masz nic do sprzedania.",

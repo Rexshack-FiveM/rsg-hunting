@@ -41,6 +41,7 @@
   "err_far": "Je bent te ver weg.",
   "err_licence": "Hiervoor heb je een jachtvergunning nodig.",
   "err_licence_max": "Je vergunning kan nu niet verder worden verlengd.",
+  "err_stock": "Uitverkocht. De wapenfabriek moet nieuwe brengen.",
   "err_money": "Je hebt niet genoeg contant geld.",
   "err_space": "Je kunt dit niet dragen.",
   "err_nothing": "Je hebt niets te verkopen.",

@@ -41,6 +41,7 @@
   "err_far": "You are too far away.",
   "err_licence": "You need a hunting licence for this.",
   "err_licence_max": "Your licence cannot be made any longer right now.",
+  "err_stock": "Sold out. The weapons plant has to bring new ones.",
   "err_money": "You do not have enough cash.",
   "err_space": "You cannot carry this.",
   "err_nothing": "You have nothing to sell.",

@@ -41,6 +41,7 @@
   "err_far": "Você está longe demais.",
   "err_licence": "Você precisa de uma licença de caça para isso.",
   "err_licence_max": "Sua licença não pode ser estendida mais agora.",
+  "err_stock": "Esgotado. A fábrica de armas precisa trazer mais.",
   "err_money": "Você não tem dinheiro suficiente.",
   "err_space": "Você não consegue carregar isso.",
   "err_nothing": "Você não tem nada para vender.",

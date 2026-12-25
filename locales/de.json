@@ -41,6 +41,7 @@
   "err_far": "Du bist zu weit weg.",
   "err_licence": "Dafür brauchst du einen Jagdschein.",
   "err_licence_max": "Dein Jagdschein kann gerade nicht weiter verlängert werden.",
+  "err_stock": "Ausverkauft. Die Waffenfabrik muss neue liefern.",
   "err_money": "Du hast nicht genug Bargeld.",
   "err_space": "Das kannst du nicht tragen.",
   "err_nothing": "Du hast nichts zu verkaufen.",
