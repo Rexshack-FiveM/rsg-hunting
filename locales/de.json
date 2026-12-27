@@ -70,6 +70,8 @@
   "ui_renew": "%s Tage für %s verlängern",
   "ui_shop": "Ausrüstung",
   "ui_buy": "Kaufen",
+  "ui_less": "Weniger",
+  "ui_more": "Mehr",
   "ui_need": "Jagdschein nötig",
   "ui_catch": "Deine Beute",
   "ui_empty": "Du hast weder Felle noch Fleisch dabei.",

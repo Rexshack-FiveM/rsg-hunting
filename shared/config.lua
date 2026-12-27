@@ -15,6 +15,7 @@ Config.Licence = { price = 500, days = 7, maxDays = 28 }
 Config.UsePlant = true
 
 -- Sold by the hunter. licence = true: only with a valid licence.
+Config.MaxPacks = 20 -- things sold in packs (count above 1): how many packs a player can buy at once
 Config.Shop = {
     { item = 'weapon_huntingrifle', price = 2500, licence = true },
     { item = 'ammo_rifle', price = 60, count = 10, licence = true },

@@ -70,6 +70,8 @@
   "ui_renew": "%s日分を%sで延長",
   "ui_shop": "用品",
   "ui_buy": "購入",
+  "ui_less": "減らす",
+  "ui_more": "増やす",
   "ui_need": "免許が必要",
   "ui_catch": "獲物",
   "ui_empty": "毛皮も肉も持っていません。",

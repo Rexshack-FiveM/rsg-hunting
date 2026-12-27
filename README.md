@@ -41,3 +41,6 @@ When rsg-weaponplant runs, the rifle comes from the weapons plant: it can be sol
 
 ## 1.1.1: fixes
 - The wind panel knows your licence as soon as a character is loaded. After changing character it could say "no licence" for up to five minutes.
+
+## 1.2.0: several packs at once
+Rifle rounds have a − and + at the camp, so several packs can be bought in one go. The line shows the number of rounds and the total price. `Config.MaxPacks` (20) is the most packs in one purchase. The rifle, the knife and the elk call are still bought one at a time.

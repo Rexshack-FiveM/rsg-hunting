@@ -70,6 +70,8 @@
   "ui_renew": "%s dagen erbij voor %s",
   "ui_shop": "Uitrusting",
   "ui_buy": "Kopen",
+  "ui_less": "Minder",
+  "ui_more": "Meer",
   "ui_need": "Vergunning nodig",
   "ui_catch": "Jouw buit",
   "ui_empty": "Je hebt geen vachten of vlees bij je.",

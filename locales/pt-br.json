@@ -70,6 +70,8 @@
   "ui_renew": "Adicionar %s dias por %s",
   "ui_shop": "Suprimentos",
   "ui_buy": "Comprar",
+  "ui_less": "Menos",
+  "ui_more": "Mais",
   "ui_need": "Licença necessária",
   "ui_catch": "Sua caça",
   "ui_empty": "Você não carrega peles nem carne.",

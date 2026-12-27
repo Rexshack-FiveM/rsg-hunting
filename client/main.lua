@@ -74,7 +74,7 @@ for _, name in ipairs({ 'licence', 'buy', 'sell' }) do
     RegisterNUICallback(name, function(data, cb)
         cb({})
         if page then CreateThread(function()
-            local res = Callback.await(name, type(data) == 'table' and data.index or nil)
+            local res = Callback.await(name, type(data) == 'table' and data.index or nil, type(data) == 'table' and data.count or nil)
             if page then show(res) end
             SendNUIMessage({ action = 'idle' })
         end) end

@@ -70,6 +70,8 @@
   "ui_renew": "Adaugă %s zile cu %s",
   "ui_shop": "Provizii",
   "ui_buy": "Cumpără",
+  "ui_less": "Mai puțin",
+  "ui_more": "Mai mult",
   "ui_need": "Permis necesar",
   "ui_catch": "Vânatul tău",
   "ui_empty": "Nu ai blănuri sau carne.",

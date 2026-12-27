@@ -70,6 +70,8 @@
   "ui_renew": "Dodaj %s dni za %s",
   "ui_shop": "Zaopatrzenie",
   "ui_buy": "Kup",
+  "ui_less": "Mniej",
+  "ui_more": "Więcej",
   "ui_need": "Wymagana licencja",
   "ui_catch": "Twoja zdobycz",
   "ui_empty": "Nie masz skór ani mięsa.",

@@ -29,3 +29,4 @@ button:hover:not(:disabled){border-color:#4f8cff}button:disabled{opacity:.5;curs
 .pri{background:#2f6ae0;border-color:#2f6ae0;font-weight:600;color:#fff}
 .sell{width:100%;margin-top:12px}.x{width:36px;height:36px;padding:0;font-size:18px}
 footer{padding:10px 20px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.step{display:flex;align-items:center;gap:6px;flex:none}.step button{width:32px;padding:6px 0}.step b{min-width:22px;text-align:center}

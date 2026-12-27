@@ -97,9 +97,15 @@ local function plantStock(item)
     return ok and n or nil
 end
 
+-- Things of the weapons plant are sold one at a time.
+local function maxPacks(s, stock) return (s.count or 1) > 1 and not stock and Config.MaxPacks or 1 end
+
 local function view(src)
     local p, shop = people[src], {}
-    for i, s in ipairs(Config.Shop) do shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s), licence = s.licence == true, stock = plantStock(s.item) } end
+    for i, s in ipairs(Config.Shop) do
+        local stock = plantStock(s.item)
+        shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s), licence = s.licence == true, stock = stock, max = maxPacks(s, stock) }
+    end
     local list, sum = catch(src)
     for _, c in ipairs(list) do c.worth = nil end
     return { ok = true, cash = core:GetMoney(src, 'cash') or 0, licence = math.max(0, p.licence - os.time()), licencePrice = licencePrice(), days = Config.Licence.days,
@@ -126,13 +132,16 @@ Hunt.guarded('licence', function(src)
     return view(src)
 end)
 
-Hunt.guarded('buy', function(src, i)
+Hunt.guarded('buy', function(src, i, packs)
     local s = Config.Shop[math.tointeger(i) or 0]
     if not s or not atCamp(src) then return fail('err_far') end
     if s.licence and not Hunt.licensed(src) then return fail('err_licence') end
-    local count, price = s.count or 1, shopPrice(s)
+    local stock = plantStock(s.item)
+    packs = packs == nil and 1 or math.tointeger(packs)
+    if not packs or packs < 1 or packs > maxPacks(s, stock) then return fail('err_generic') end
+    local count, price = (s.count or 1) * packs, shopPrice(s) * packs
     if not inv:CanCarryItem(src, s.item, count) then return fail('err_space') end
-    if plantStock(s.item) then -- the weapons plant takes the money, hands it over and registers it
+    if stock then -- the weapons plant takes the money, hands it over and registers it
         local ok, why = exports['rsg-weaponplant']:Sell('hunting', src, s.item, price, 'cash')
         if not ok then return fail(why == 'stock' and 'err_stock' or why == 'space' and 'err_space' or 'err_money') end
         Hunt.notify(src, 'bought', 'success', 'money', L('item_' .. s.item), price)
@@ -146,7 +155,7 @@ Hunt.guarded('buy', function(src, i)
     end
     Economy.Collect(price, 'shop:hunting')
     Economy.Demand(s.item, count)
-    Hunt.notify(src, 'bought', 'success', 'money', L('item_' .. s.item), price)
+    Hunt.notify(src, 'bought', 'success', 'money', L('item_' .. s.item) .. (count > 1 and ' ×' .. count or ''), price)
     Hunt.log(Config.LogSales, 'purchase', src, 'Bought at the hunting camp', 'info', { { name = 'Item', value = ('%dx %s'):format(count, s.item) }, { name = 'Paid', value = '$' .. price } })
     return view(src)
 end)
