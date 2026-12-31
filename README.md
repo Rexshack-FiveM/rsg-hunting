@@ -44,3 +44,6 @@ When rsg-weaponplant runs, the rifle comes from the weapons plant: it can be sol
 
 ## 1.2.0: several packs at once
 Rifle rounds have a − and + at the camp, so several packs can be bought in one go. The line shows the number of rounds and the total price. `Config.MaxPacks` (20) is the most packs in one purchase. The rifle, the knife and the elk call are still bought one at a time.
+
+## License
+Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).
